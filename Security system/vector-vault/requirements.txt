@@ -1,0 +1,27 @@
+# vector-vault/requirements.txt
+# ============================================================
+# Pinned dependencies for the vector vault service
+# ============================================================
+
+# Web framework
+fastapi==0.109.2
+uvicorn[standard]==0.27.1
+
+# Vector database
+chromadb==0.4.22
+
+# AES-256-GCM encryption
+pycryptodome==3.20.0
+
+# Post-quantum KEM (Kyber1024)
+# pqcrypto provides Python bindings to liboqs-based algorithms
+pqcrypto==0.1.0
+
+# HTTP client (for enclave communication)
+httpx==0.26.0
+
+# Data validation
+pydantic==2.6.1
+
+# Structured logging
+structlog==24.1.0

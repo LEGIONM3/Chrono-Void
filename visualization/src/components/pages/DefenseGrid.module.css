@@ -1,0 +1,29 @@
+.page { display: flex; flex-direction: column; gap: 16px; height: 100%; overflow: hidden; }
+
+.mapSection { flex-shrink: 0; }
+.sectionHead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+
+.bottomRow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; flex-shrink: 0; }
+
+.panel {
+  background: var(--bg-card); border: 1px solid var(--border-base);
+  border-radius: 8px; padding: 14px;
+  display: flex; flex-direction: column; gap: 10px;
+  overflow: hidden;
+}
+
+.panelTitle {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-base); padding-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.scoreCenter { display: flex; justify-content: center; }
+.scoreStats { display: flex; flex-direction: column; gap: 4px; }
+.scoreStat { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-secondary); }
+
+.eventFeed { flex: 1; overflow: hidden; }
+
+.donutLegend { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.legendItem { display: flex; align-items: center; gap: 4px; }

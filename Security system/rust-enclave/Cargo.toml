@@ -1,0 +1,62 @@
+[package]
+name = "chrono-enclave"
+version = "3.0.0"
+edition = "2021"
+authors = ["Chrono-Vault Team"]
+description = "Post-Quantum Cryptographic Enclave — ML-KEM + VDF Key Rotation"
+
+[[bin]]
+name = "chrono-enclave"
+path = "src/main.rs"
+
+[[bin]]
+name = "keygen_subprocess"
+path = "src/bin/keygen_subprocess.rs"
+
+[dependencies]
+# ── Web framework ─────────────────────────────────────────────
+actix-web = { version = "4.4", features = ["rustls"] }
+tokio = { version = "1.35", features = ["full"] }
+
+# ── Serialization ─────────────────────────────────────────────
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# ── Post-Quantum Cryptography (liboqs bindings) ───────────────
+oqs = { version = "0.7", features = ["kyber", "dilithium"] }
+
+# ── Cryptographic primitives ──────────────────────────────────
+sha2 = "0.10"
+sha3 = "0.10"
+hex = "0.4"
+rand = "0.8"
+# R-7: OS-level random for fine jitter noise layer in vdf_ticker.rs
+getrandom = "0.2"
+
+# ── Arbitrary precision integers (for VDF) ────────────────────
+# rug wraps GNU GMP — required for RSA-group VDF squaring
+rug = { version = "1.19", features = ["integer"] }
+
+# ── Secure memory zeroing ─────────────────────────────────────
+zeroize = { version = "1.7", features = ["derive", "zeroize_derive"] }
+
+# ── Logging ───────────────────────────────────────────────────
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["json", "env-filter"] }
+
+# ── Time ──────────────────────────────────────────────────────
+chrono = { version = "0.4", features = ["serde"] }
+
+# ── Async sync primitives ─────────────────────────────────────
+tokio-util = { version = "0.7", features = ["time"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+
+[build-dependencies]
+# Required by oqs-sys to locate liboqs at compile time
+pkg-config = "0.3"

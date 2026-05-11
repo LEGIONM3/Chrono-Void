@@ -1,0 +1,111 @@
+.sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-base);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.logoArea {
+  display: flex; align-items: center; gap: 10px;
+  padding: 18px 16px 14px;
+}
+.logoIcon {
+  font-size: 24px; color: var(--cyan);
+  filter: drop-shadow(0 0 8px var(--cyan));
+}
+.logoText { display: flex; flex-direction: column; }
+.logoMain {
+  font-family: var(--font-logo); font-size: 15px; font-weight: 700;
+  letter-spacing: 0.15em; color: var(--text-primary);
+}
+.logoSub {
+  font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em;
+  color: var(--cyan); opacity: 0.7;
+}
+
+.operatorBadge {
+  margin: 0 12px 4px;
+  padding: 8px 12px;
+  background: rgba(0,212,255,0.05);
+  border: 1px solid var(--border-active);
+  border-radius: 6px;
+  display: flex; align-items: center; gap: 8px;
+}
+.operatorIcon { font-size: 16px; }
+.operatorInfo { flex: 1; min-width: 0; }
+.operatorName { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--text-primary); }
+.operatorRole { font-size: 9px; letter-spacing: 0.15em; color: var(--cyan); opacity: 0.7; }
+
+.navDivider { height: 1px; background: var(--border-base); margin: 8px 0; }
+
+.nav { display: flex; flex-direction: column; gap: 2px; padding: 0 8px; }
+.bottomNav { display: flex; flex-direction: column; gap: 2px; padding: 0 8px; }
+
+.navItem {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: left;
+  width: 100%;
+  font-family: var(--font-body);
+}
+.navItem:hover { background: rgba(255,255,255,0.04); color: var(--text-primary); }
+
+.navItem.active {
+  background: var(--nav-active-bg);
+  color: var(--cyan);
+  border-left: 2px solid var(--cyan);
+  padding-left: 10px;
+  box-shadow: inset 0 0 20px rgba(0,212,255,0.05);
+}
+
+.navIcon { font-size: 14px; width: 18px; text-align: center; flex-shrink: 0; }
+.navLabel { font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; flex: 1; }
+
+.navBadges { display: flex; gap: 4px; }
+.badgePending {
+  padding: 1px 6px; border-radius: 10px;
+  background: rgba(90,122,154,0.2); color: var(--text-secondary);
+  font-size: 10px; font-weight: 700; font-family: var(--font-mono);
+}
+.badgeRunning {
+  padding: 1px 6px; border-radius: 10px;
+  background: rgba(0,212,255,0.15); color: var(--cyan);
+  font-size: 10px; font-weight: 700; font-family: var(--font-mono);
+  animation: pulse 1s ease infinite;
+}
+.scoreBadge {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+}
+
+.spacer { flex: 1; }
+
+.statusSummary {
+  margin: 0 12px 4px;
+  padding: 10px 12px;
+  background: rgba(0,0,0,0.2);
+  border: 1px solid var(--border-base);
+  border-radius: 6px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.statusRow { display: flex; justify-content: space-between; align-items: center; }
+.statusLabel { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+.statusValue { font-family: var(--font-mono); font-size: 13px; font-weight: 700; }
+
+.version {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 16px;
+  font-family: var(--font-mono); font-size: 9px;
+  color: var(--text-muted); letter-spacing: 0.1em;
+}
+.versionBuild { color: var(--border-active); }

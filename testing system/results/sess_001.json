@@ -1,0 +1,37 @@
+{
+  "attack_id": "sess_001",
+  "name": "Session Token Hijack",
+  "category": "session",
+  "tool": "websockets",
+  "status": "BLOCKED",
+  "cvss_score": 7.4,
+  "cvss_vector": "AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+  "mitre_id": "T1539",
+  "mitre_name": "Steal Web Session Cookie",
+  "target_component": "chrono-gateway",
+  "defense_triggered": "Gateway unreachable \u2014 session hijack blocked at network/host level",
+  "start_time": "2026-05-11T14:54:57.580125+00:00",
+  "end_time": "2026-05-11T14:55:01.613384+00:00",
+  "duration_ms": 4033,
+  "raw_output": [
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "[ATTACK START] sess_001 \u2014 Session Token Hijack",
+    "[TARGET] chrono-gateway  [TOOL] websockets  [MITRE] T1539",
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "[STEP 1] Establishing legitimate WebSocket session...",
+    "[ERROR] Step 1: Gateway unreachable (offline-detected) \u2014 [WinError 1225] The remote computer refused the network connection",
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "[BLOCKED] Gateway was offline \u2014 session hijack could not connect",
+    "[NOTE] To fully validate IP pinning, run with chrono-gateway online"
+  ],
+  "findings": [
+    {
+      "severity": "INFO",
+      "title": "Session hijack untestable \u2014 gateway offline",
+      "description": "Gateway WebSocket endpoint was not reachable; no session could be established or hijacked",
+      "evidence": "Connection refused to ws://localhost:8000/ws",
+      "remediation": "Start chrono-gateway and re-run to test session IP pinning"
+    }
+  ],
+  "recommendation": "Enforce IP pinning with Redis TTL. Delete session on IP mismatch immediately."
+}

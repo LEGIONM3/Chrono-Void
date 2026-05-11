@@ -1,0 +1,28 @@
+# gateway-api/requirements.txt
+# ============================================================
+# Pinned versions for reproducible builds
+# ============================================================
+
+# Web framework + ASGI server
+fastapi==0.109.2
+uvicorn[standard]==0.27.1
+websockets==12.0
+
+# Redis client
+redis==5.0.1
+
+# HTTP client (for enclave communication)
+httpx==0.26.0
+
+# Multipart form support (for file uploads)
+python-multipart==0.0.9
+
+# Data validation
+pydantic==2.6.1
+pydantic-settings==2.1.0
+
+# Structured logging
+structlog==24.1.0
+
+# Timing-safe token comparison
+secrets  # stdlib, listed for clarity

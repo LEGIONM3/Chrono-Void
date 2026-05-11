@@ -1,0 +1,80 @@
+.placeholder {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  height: 100%; min-height: 300px; gap: 8px;
+  color: var(--text-secondary);
+}
+.placeholderIcon { font-size: 48px; opacity: 0.2; margin-bottom: 8px; }
+.placeholderText { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; }
+.placeholderSub { font-size: 11px; color: var(--text-muted); text-align: center; }
+
+.analyzing {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  height: 100%; min-height: 300px; gap: 12px;
+}
+.spinner {
+  width: 36px; height: 36px; border: 3px solid var(--border-active);
+  border-top-color: var(--cyan); border-radius: 50%; animation: spin 0.8s linear infinite;
+}
+.analyzingText { font-size: 13px; font-weight: 700; letter-spacing: 0.15em; color: var(--cyan); }
+.analyzingTarget { font-size: 11px; color: var(--text-secondary); font-family: var(--font-mono); }
+.monitorRow { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-muted); }
+.monitorDot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); animation: pulse 1s ease infinite; }
+
+.card {
+  border: 1px solid var(--border-base);
+  border-radius: 8px; overflow: hidden;
+  display: flex; flex-direction: column;
+  background: var(--bg-card);
+}
+
+.cardHeader {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px; border-bottom: 1px solid var(--border-base);
+  background: rgba(0,0,0,0.2);
+}
+.statusIcon { font-size: 18px; }
+.statusTitle { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; }
+
+.detailsGrid { padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
+.detailRow { display: flex; gap: 12px; }
+.detailKey {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text-muted);
+  width: 80px; flex-shrink: 0; padding-top: 1px;
+}
+.detailVal { font-size: 12px; color: var(--text-primary); flex: 1; }
+
+.divider { height: 1px; background: var(--border-base); margin: 4px 16px; }
+
+.section { padding: 6px 16px; }
+.sectionLabel {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px;
+  padding: 0 16px;
+}
+.sectionVal { font-size: 12px; color: var(--text-primary); }
+
+.confRow { display: flex; align-items: center; gap: 10px; }
+.confBar { flex: 1; height: 6px; background: var(--border-base); border-radius: 3px; overflow: hidden; }
+.confFill { height: 100%; border-radius: 3px; transition: width 1s ease; }
+.confPct { font-family: var(--font-mono); font-size: 12px; font-weight: 700; width: 36px; text-align: right; }
+
+.logArea {
+  padding: 8px 16px;
+  font-family: var(--font-mono); font-size: 11px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.logLine { display: flex; gap: 8px; color: var(--text-secondary); line-height: 1.6; }
+
+.findings { padding: 0 16px 12px; display: flex; flex-direction: column; gap: 8px; }
+.finding {
+  background: rgba(0,0,0,0.2); border: 1px solid var(--border-base);
+  border-radius: 5px; padding: 8px 10px;
+}
+.findingHeader { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.findingTitle { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+.findingDesc { font-size: 11px; color: var(--text-secondary); }
+.findingRemediation {
+  font-size: 10px; color: var(--cyan); font-family: var(--font-mono);
+  margin-top: 4px; opacity: 0.8;
+}

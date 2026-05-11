@@ -1,0 +1,50 @@
+# testing-system/requirements.txt
+# ============================================================
+# Pinned Python dependencies for the attack orchestration server
+# ============================================================
+
+# Web framework + ASGI
+fastapi==0.109.2
+uvicorn[standard]==0.27.1
+websockets==12.0
+python-multipart==0.0.9
+
+# HTTP clients
+httpx==0.26.0
+aiohttp==3.9.3
+requests==2.31.0
+
+# Data validation
+pydantic==2.6.1
+
+# Redis client
+redis==5.0.1
+
+# Cryptography
+cryptography==42.0.2
+pyOpenSSL==24.0.0
+
+# PDF manipulation (for malicious PDF tests)
+pymupdf==1.23.26
+
+# Numeric (for embedding poison test)
+numpy==1.26.4
+
+# Async support
+asyncio-timeout==4.0.3
+
+# ChromaDB client (for nonce collision test)
+chromadb==0.4.22
+
+# Logging
+structlog==24.1.0
+
+# Process management
+psutil==5.9.8
+
+# Scapy (for low-level network attacks)
+scapy==2.5.0
+
+# Utilities
+python-dateutil==2.8.2
+aiofiles==23.2.1

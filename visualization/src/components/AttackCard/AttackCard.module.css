@@ -1,0 +1,48 @@
+.card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-base);
+  border-left: 3px solid var(--border-active);
+  border-radius: 7px;
+  padding: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+  overflow: hidden;
+}
+.card:hover { background: var(--bg-card-hover); border-color: var(--border-active); }
+.card.selected { background: var(--bg-card-hover); border-color: var(--cyan) !important; box-shadow: 0 0 12px var(--cyan-glow); }
+.card.running {
+  border-left-color: var(--cyan) !important;
+  animation: glow-pulse-cyan 2s ease infinite;
+}
+
+@keyframes glow-pulse-cyan {
+  0%,100% { box-shadow: 0 0 6px var(--cyan-glow); }
+  50% { box-shadow: 0 0 18px var(--cyan-glow); }
+}
+
+.topRow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+.topLeft { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.statusIcon { font-size: 14px; flex-shrink: 0; }
+.name { font-size: 13px; font-weight: 600; color: var(--text-primary); white-space: normal; word-wrap: break-word; line-height: 1.2; }
+
+.meta { display: flex; align-items: center; gap: 5px; margin-bottom: 3px; flex-wrap: wrap; }
+.metaItem { font-family: var(--font-mono); font-size: 10px; color: var(--text-secondary); }
+.metaDot { color: var(--text-muted); }
+
+.target { font-size: 10px; color: var(--text-muted); font-family: var(--font-mono); margin-bottom: 6px; }
+
+.divider { height: 1px; background: var(--border-base); margin: 6px 0; }
+
+.description { font-size: 11px; color: var(--text-secondary); line-height: 1.5; }
+
+.actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.triggerBtn { flex: 1; min-width: 110px; justify-content: center; font-size: 11px; padding: 6px 10px; }
+.detailBtn { font-size: 10px; padding: 5px 8px; }
+.duration { font-family: var(--font-mono); font-size: 11px; font-weight: 600; }
+
+.breachOverlay {
+  position: absolute; inset: 0; pointer-events: none;
+  background: rgba(255,61,61,0.04);
+  animation: pulse 1.5s ease infinite;
+}

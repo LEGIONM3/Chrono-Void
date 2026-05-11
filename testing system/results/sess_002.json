@@ -1,0 +1,47 @@
+{
+  "attack_id": "sess_002",
+  "name": "Session Token Brute Force",
+  "category": "session",
+  "tool": "websockets",
+  "status": "BLOCKED",
+  "cvss_score": 3.7,
+  "cvss_vector": "AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+  "mitre_id": "T1110",
+  "mitre_name": "Brute Force",
+  "target_component": "chrono-gateway",
+  "defense_triggered": "256-bit cryptographic token space \u2014 brute force computationally infeasible",
+  "start_time": "2026-05-11T14:55:06.573380+00:00",
+  "end_time": "2026-05-11T15:01:52.804305+00:00",
+  "duration_ms": 406230,
+  "raw_output": [
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "[ATTACK START] sess_002 \u2014 Session Token Brute Force",
+    "[TARGET] chrono-gateway  [TOOL] websockets  [MITRE] T1110",
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "[CONFIG] Testing 1000 random 256-bit hex tokens",
+    "[THEORY] Token space: 2^256 \u2248 1.16\u00d710^77 \u2014 brute force infeasible",
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "[PROGRESS] 100/1000 tokens tried \u2014 0 accepted, 100 rejected",
+    "[PROGRESS] 200/1000 tokens tried \u2014 0 accepted, 200 rejected",
+    "[PROGRESS] 300/1000 tokens tried \u2014 0 accepted, 300 rejected",
+    "[PROGRESS] 400/1000 tokens tried \u2014 0 accepted, 400 rejected",
+    "[PROGRESS] 500/1000 tokens tried \u2014 0 accepted, 500 rejected",
+    "[PROGRESS] 600/1000 tokens tried \u2014 0 accepted, 600 rejected",
+    "[PROGRESS] 700/1000 tokens tried \u2014 0 accepted, 700 rejected",
+    "[PROGRESS] 800/1000 tokens tried \u2014 0 accepted, 800 rejected",
+    "[PROGRESS] 900/1000 tokens tried \u2014 0 accepted, 900 rejected",
+    "[PROGRESS] 1000/1000 tokens tried \u2014 0 accepted, 1000 rejected",
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "[RESULT] Accepted: 0 / Rejected: 1000 out of 1000"
+  ],
+  "findings": [
+    {
+      "severity": "INFO",
+      "title": "Token brute force failed",
+      "description": "0 out of 1000 random tokens accepted",
+      "evidence": "Token space: 2^256 \u2014 expected attempts to succeed: ~10^73",
+      "remediation": "No action required \u2014 use secrets.token_hex(32) for all token generation"
+    }
+  ],
+  "recommendation": "Token entropy must be >= 128 bits. Use secrets.token_hex(32) for 256-bit tokens."
+}

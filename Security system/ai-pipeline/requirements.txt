@@ -1,0 +1,20 @@
+# ai-pipeline/requirements.txt
+# ============================================================
+# Pinned versions for the AI pipeline service
+# ============================================================
+
+# Web framework
+fastapi==0.109.2
+uvicorn[standard]==0.27.1
+
+# HTTP client (for enclave + vault communication)
+httpx==0.26.0
+
+# Data validation
+pydantic==2.6.1
+
+# Logging
+structlog==24.1.0
+
+# Text processing (no torch/transformers — LLM is remote)
+regex==2023.12.25

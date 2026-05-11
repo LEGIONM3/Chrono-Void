@@ -1,0 +1,53 @@
+.page { display: flex; flex-direction: column; gap: 20px; height: 100%; }
+
+.statsGrid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; flex-shrink: 0;
+}
+
+.statCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border-base);
+  border-radius: 8px; padding: 16px 20px;
+  display: flex; flex-direction: column; gap: 6px;
+  transition: var(--transition);
+}
+.statCard:hover { border-color: var(--border-active); }
+
+.scoreCard { padding: 14px 18px; }
+.scoreInner { display: flex; align-items: center; gap: 16px; }
+.scoreInfo { display: flex; flex-direction: column; gap: 4px; }
+
+.statLabel { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+.statValue { font-family: var(--font-logo); font-size: 36px; font-weight: 700; line-height: 1; }
+.statSuffix { font-size: 18px; color: var(--text-secondary); margin-left: 3px; }
+.statSub { font-size: 11px; color: var(--text-secondary); }
+.statDelta { font-size: 10px; font-weight: 600; }
+
+.panels { display: flex; gap: 16px; flex: 1; min-height: 0; }
+.activityPanel { flex: 1; background: var(--bg-card); border: 1px solid var(--border-base); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; overflow: hidden; }
+.coveragePanel { width: 320px; background: var(--bg-card); border: 1px solid var(--border-base); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; overflow: auto; flex-shrink: 0; }
+
+.tableWrapper { flex: 1; overflow: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.th {
+  padding: 6px 10px; text-align: left;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text-muted);
+  border-bottom: 1px solid var(--border-base);
+  cursor: pointer; white-space: nowrap;
+  position: sticky; top: 0; background: var(--bg-card);
+}
+.th:hover { color: var(--cyan); }
+.tr { cursor: pointer; border-bottom: 1px solid var(--border-base); transition: var(--transition); }
+.tr:hover { background: rgba(255,255,255,0.03); }
+.td { padding: 8px 10px; vertical-align: middle; }
+.attackName { font-size: 12px; color: var(--text-primary); font-weight: 500; }
+.attackMeta { font-size: 10px; color: var(--text-muted); font-family: var(--font-mono); }
+.mono { font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); }
+
+.coverageGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; margin-bottom: 12px; }
+.divider { height: 1px; background: var(--border-base); margin: 8px 0; }
+.coverageSummary { display: flex; flex-direction: column; gap: 5px; }
+.coverageRow { display: flex; align-items: center; gap: 8px; }
+.coverageLabel { flex: 1; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
+.coverageCount { font-family: var(--font-mono); font-size: 14px; font-weight: 700; }

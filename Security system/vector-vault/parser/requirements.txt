@@ -1,0 +1,3 @@
+# vector-vault/parser/requirements.txt
+pypdf==4.0.2
+chardet==5.2.0
